@@ -1,0 +1,26 @@
+<%- include('../partials/head') %>
+<nav class="breadcrumb"><a href="/student">Кабинет</a> → Результат</nav>
+<section class="card">
+  <h1><%= homework.title %></h1>
+  <%- include('../partials/plan-progress', { planProgress: planProgress, compact: true }) %>
+  <p class="score-banner" role="status">
+    Итого: <strong><%= submission.score %></strong> из <strong><%= submission.max_score %></strong>
+  </p>
+  <ol class="result-list">
+    <% rows.forEach(function(row, idx) { %>
+      <li class="result-item <%= row.is_correct ? 'correct' : 'incorrect' %>">
+        <span class="result-num">Задание <%= idx + 1 %></span>
+        <p><%= row.prompt %></p>
+        <p class="verdict"><%= row.is_correct ? 'Верно' : 'Неверно' %></p>
+        <a href="/student/practice/<%= row.id %>">Повторить в тренировке</a>
+      </li>
+    <% }); %>
+  </ol>
+  <% if (feedback && feedback.body) { %>
+    <h2>Комментарий преподавателя</h2>
+    <p><%= feedback.body %></p>
+  <% } %>
+  <p class="muted">Правильные ответы не показываются — обсудите ошибки с учителем.</p>
+  <a href="/student" class="btn btn-ghost">← В кабинет</a>
+</section>
+<%- include('../partials/foot') %>

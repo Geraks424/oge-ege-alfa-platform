@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <% if (typeof csrfToken !== 'undefined' && csrfToken) { %>
+    <meta name="csrf-token" content="<%= csrfToken %>">
+  <% } %>
+  <title><%= title %> — Информатика ОГЭ/ЕГЭ</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержанию</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand">Информатика · ОГЭ/ЕГЭ</a>
+      <% if (user) { %>
+        <nav class="nav" aria-label="Основная навигация">
+          <% if (user.role === 'teacher') { %>
+            <a href="/teacher">Кабинет</a>
+            <a href="/teacher/topics">Темы</a>
+            <a href="/teacher/materials">Материалы</a>
+            <a href="/teacher/homeworks">Домашние работы</a>
+            <a href="/teacher/students">Ученики</a>
+            <a href="/teacher/plans">План</a>
+            <a href="/teacher/submissions">Сдачи</a>
+          <% } else { %>
+            <a href="/student">Кабинет</a>
+            <a href="/student/plan">План</a>
+          <% } %>
+        </nav>
+        <div class="user-menu">
+          <span class="user-name"><%= user.display_name %></span>
+          <form method="post" action="/logout" class="inline-form">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <button type="submit" class="btn btn-ghost btn-sm">Выйти</button>
+          </form>
+        </div>
+      <% } %>
+    </div>
+  </header>
+  <main id="main" class="main <%= typeof fullWidth !== 'undefined' && fullWidth ? 'main-full' : 'container' %>">

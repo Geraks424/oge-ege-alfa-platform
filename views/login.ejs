@@ -1,0 +1,20 @@
+<%- include('partials/head') %>
+<section class="login-panel">
+  <div class="card card-narrow">
+    <h1>Вход в платформу</h1>
+    <p class="muted">Подготовка к ОГЭ и ЕГЭ по информатике</p>
+    <% if (error) { %>
+      <div class="alert alert-error" role="alert"><%= error %></div>
+    <% } %>
+    <form method="post" action="/login" class="form-stack">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <label for="login">Логин</label>
+      <input id="login" name="login" type="text" autocomplete="username" required maxlength="64">
+      <label for="password">Пароль</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required maxlength="128">
+      <button type="submit" class="btn btn-primary btn-block">Войти</button>
+    </form>
+    <p class="hint">Регистрация закрыта. Аккаунт создаёт учитель.</p>
+  </div>
+</section>
+<%- include('partials/foot') %>

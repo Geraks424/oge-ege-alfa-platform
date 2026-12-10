@@ -1,0 +1,21 @@
+<%- include('../partials/head') %>
+<nav class="breadcrumb"><a href="/student/homework/<%= task.homework_id %>/result">Результат работы</a> → Тренировка</nav>
+<section class="card">
+  <h1>Тренировка</h1>
+  <p><%= task.prompt %></p>
+  <% if (task.hint) { %><details><summary>Подсказка</summary><p><%= task.hint %></p></details><% } %>
+  <% if (result !== null) { %><p role="status"><%= result ? 'Верно' : 'Пока неверно. Проверьте ход решения и попробуйте ещё раз.' %></p><% } %>
+  <form method="post" class="form-stack">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <% if (task.type === 'short') { %>
+      <label for="answer">Ответ</label><input id="answer" name="answer" maxlength="500" required>
+    <% } else { %>
+      <fieldset><legend>Выберите ответ</legend>
+        <% options.forEach(function(option) { %><label><input type="radio" name="answer" value="<%= option.id %>" required> <%= option.text %></label><% }); %>
+      </fieldset>
+    <% } %>
+    <button class="btn btn-primary" type="submit">Проверить</button>
+  </form>
+  <% if (attempts.length) { %><h2>Последние попытки</h2><ol><% attempts.forEach(function(a) { %><li><%= a.created_at %> UTC — <%= a.is_correct ? 'верно' : 'неверно' %></li><% }); %></ol><% } %>
+</section>
+<%- include('../partials/foot') %>

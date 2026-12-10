@@ -1,0 +1,23 @@
+<%- include('../partials/head') %>
+<h1>Сданные работы</h1>
+<% if (submissions.length === 0) { %>
+  <p class="empty card">Пока нет сдач.</p>
+<% } else { %>
+  <table class="data-table">
+    <thead>
+      <tr><th>Ученик</th><th>Работа</th><th>Балл</th><th>Дата</th><th></th></tr>
+    </thead>
+    <tbody>
+      <% submissions.forEach(function(s) { %>
+        <tr>
+          <td><%= s.student_name %></td>
+          <td><%= s.homework_title %></td>
+          <td><%= s.score %> / <%= s.max_score %></td>
+          <td><%= s.submitted_at %></td>
+          <td><a href="/teacher/submissions/<%= s.id %>">Открыть</a></td>
+        </tr>
+      <% }); %>
+    </tbody>
+  </table>
+<% } %>
+<%- include('../partials/foot') %>

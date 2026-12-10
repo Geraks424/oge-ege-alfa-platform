@@ -1,0 +1,12 @@
+<%- include('../partials/head') %>
+<section class="card card-narrow">
+  <h1>Ученик создан</h1>
+  <div class="alert alert-success" role="status">
+    <p><strong><%= display_name %></strong> (логин: <code><%= login %></code>)</p>
+    <p>Временный пароль (показывается один раз):</p>
+    <p class="password-reveal"><code><%= tempPassword %></code></p>
+    <p class="muted small">Сообщите пароль ученику и попросите сменить его после первого входа (функция смены в MVP не реализована — сохраните пароль).</p>
+  </div>
+  <a href="/teacher/students" class="btn btn-primary">К списку учеников</a>
+</section>
+<%- include('../partials/foot') %>

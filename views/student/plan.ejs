@@ -1,0 +1,13 @@
+<%- include('../partials/head') %>
+<nav class="breadcrumb"><a href="/student">Кабинет</a> → План</nav>
+<h1>План обучения</h1>
+<p class="lead">Темы, которые вы проходите с репетитором. Прогресс обновляется при сдаче заданий и отметках учителя.</p>
+
+<section class="card plan-card">
+  <%- include('../partials/plan-progress', { planProgress: planProgress, compact: false }) %>
+  <h2>Темы</h2>
+  <%- include('../partials/plan-items', { planProgress: planProgress }) %>
+</section>
+
+<script src="/js/plan-poll.js" defer></script>
+<%- include('../partials/foot') %>

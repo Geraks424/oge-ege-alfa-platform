@@ -1,0 +1,35 @@
+<%- include('../partials/head') %>
+<h1><%= submission.homework_title %></h1>
+<p class="lead">Ученик: <%= submission.student_name %> · <%= submission.score %> / <%= submission.max_score %></p>
+<ol class="teacher-answers">
+  <% answers.forEach(function(a, idx) { %>
+    <li class="card <%= a.is_correct ? 'correct' : 'incorrect' %>">
+      <h2>Задание <%= idx + 1 %></h2>
+      <p><%= a.prompt %></p>
+      <% if (a.type === 'short') { %>
+        <p>Ответ ученика: <code><%= a.answer_text || '—' %></code></p>
+        <p>Ожидалось: <code><%= a.correct_answer %></code></p>
+      <% } else { %>
+        <p>Выбран: <code><%= a.selected_option_id %></code> (верно: <%= a.correct_option_id %>)</p>
+        <ul>
+          <% a.options.forEach(function(o) { %>
+            <li><%= o.id %>: <%= o.text %></li>
+          <% }); %>
+        </ul>
+      <% } %>
+      <p class="verdict"><%= a.is_correct ? 'Верно' : 'Неверно' %></p>
+    </li>
+  <% }); %>
+</ol>
+<form method="post" action="/teacher/submissions/<%= submission.id %>/feedback" class="form-stack">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <label for="feedback">Обратная связь и следующий шаг</label>
+  <textarea id="feedback" name="body" maxlength="4000" rows="5"><%= feedback ? feedback.body : '' %></textarea>
+  <button class="btn btn-primary" type="submit">Сохранить комментарий</button>
+</form>
+<h2>Повторения по работе</h2>
+<% if (!practice.length) { %><p>Попыток пока нет.</p><% } else { %>
+  <ol><% practice.forEach(function(p) { %><li>Задание <%= p.sort_order %>: <%= p.is_correct ? 'верно' : 'неверно' %> — <%= p.created_at %> UTC</li><% }); %></ol>
+<% } %>
+<a href="/teacher/submissions" class="btn btn-ghost">← К списку</a>
+<%- include('../partials/foot') %>

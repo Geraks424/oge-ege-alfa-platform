@@ -1,0 +1,58 @@
+<%- include('../partials/head') %>
+<h1>Здравствуйте, <%= user.display_name %></h1>
+<p class="lead">Ваши материалы и домашние задания</p>
+
+<section class="card plan-dashboard-card">
+  <%- include('../partials/plan-progress', { planProgress: planProgress, compact: true }) %>
+  <p><a href="/student/plan" class="link-more">Подробный план →</a></p>
+</section>
+
+<div class="grid-2">
+  <section class="card" aria-labelledby="mat-heading">
+    <h2 id="mat-heading">Материалы</h2>
+    <% if (materials.length === 0) { %>
+      <p class="empty">Пока нет назначенных материалов. Ожидайте задания от учителя.</p>
+    <% } else { %>
+      <ul class="item-list">
+        <% materials.forEach(function(m) { %>
+          <li>
+            <a href="/student/materials/<%= m.id %>" class="item-link">
+              <span class="item-title"><%= m.title %></span>
+              <span class="item-meta">Тема: <%= m.topic_title %></span>
+            </a>
+          </li>
+        <% }); %>
+      </ul>
+    <% } %>
+  </section>
+
+  <section class="card" aria-labelledby="hw-heading">
+    <h2 id="hw-heading">Домашние работы</h2>
+    <% if (homeworks.length === 0) { %>
+      <p class="empty">Домашних работ пока нет.</p>
+    <% } else { %>
+      <ul class="item-list">
+        <% homeworks.forEach(function(h) { %>
+          <li>
+            <div class="hw-row">
+              <div>
+                <span class="item-title"><%= h.title %></span>
+                <span class="item-meta">Тема: <%= h.topic_title %></span>
+              </div>
+              <div class="hw-status">
+                <% if (h.submission_id) { %>
+                  <span class="badge badge-done">Сдано · <%= h.score %> / <%= h.max_score %></span>
+                  <a href="/student/homework/<%= h.id %>/result" class="btn btn-sm btn-ghost">Результат</a>
+                <% } else { %>
+                  <span class="badge badge-pending">Не сдано</span>
+                  <a href="/student/homework/<%= h.id %>" class="btn btn-sm btn-primary">Выполнить</a>
+                <% } %>
+              </div>
+            </div>
+          </li>
+        <% }); %>
+      </ul>
+    <% } %>
+  </section>
+</div>
+<%- include('../partials/foot') %>

@@ -1,0 +1,11 @@
+<%- include('../partials/head') %>
+<nav class="breadcrumb"><a href="/student">Кабинет</a> → Материал</nav>
+<article class="card prose">
+  <p class="topic-tag">Тема: <%= material.topic_title %></p>
+  <h1><%= material.title %></h1>
+  <div class="material-body">
+    <%- bodyHtml %>
+  </div>
+</article>
+<p><a href="/student" class="btn btn-ghost">← Назад в кабинет</a></p>
+<%- include('../partials/foot') %>

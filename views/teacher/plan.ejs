@@ -1,0 +1,89 @@
+<%- include('../partials/head') %>
+<nav class="breadcrumb"><a href="/teacher/plans">Планы</a> → <%= student.display_name %></nav>
+<h1>План: <%= student.display_name %></h1>
+
+<% if (error) { %>
+  <p class="form-error" role="alert"><%= error %></p>
+<% } %>
+
+<section class="card plan-card">
+  <%- include('../partials/plan-progress', { planProgress: progress, compact: false }) %>
+
+  <h2>Темы плана</h2>
+
+  <% if (progress.items.length === 0) { %>
+    <p class="empty">Темы в плане не добавлены. Добавьте первую тему ниже.</p>
+  <% } else { %>
+    <ol class="plan-item-list" data-plan-items>
+      <% progress.items.forEach(function(item, idx) { %>
+        <li
+          class="plan-item plan-edit-row<%= item.completed ? ' plan-item-done' : '' %>"
+          data-plan-item-id="<%= item.id %>"
+        >
+          <div class="plan-item-head">
+            <span class="plan-item-num"><%= idx + 1 %>.</span>
+            <span class="plan-item-title"><%= item.topicTitle %></span>
+            <span class="tag"><%= examLabel(item.examType) %></span>
+            <button
+              type="button"
+              class="btn btn-sm <%= item.teacherPassed ? 'btn-secondary' : 'btn-primary' %> plan-toggle-passed"
+              data-item-id="<%= item.id %>"
+              data-student-id="<%= student.id %>"
+              aria-pressed="<%= item.teacherPassed ? 'true' : 'false' %>"
+            ><%= item.teacherPassed ? 'Снять «пройдено»' : 'Отметить пройденным' %></button>
+          </div>
+          <p class="plan-item-reasons muted" data-plan-reasons="<%= item.id %>">
+            <% if (item.reasons.length) { %>
+              <%= item.reasons.join(' · ') %>
+            <% } else if (!item.completed) { %>
+              В процессе
+            <% } %>
+          </p>
+          <div class="plan-edit-actions">
+            <form method="post" action="/teacher/students/<%= student.id %>/plan/items/<%= item.id %>/move" class="inline-form">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <input type="hidden" name="direction" value="up">
+              <button type="submit" class="btn btn-sm btn-ghost" <%= idx === 0 ? 'disabled' : '' %> aria-label="Выше">↑</button>
+            </form>
+            <form method="post" action="/teacher/students/<%= student.id %>/plan/items/<%= item.id %>/move" class="inline-form">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <input type="hidden" name="direction" value="down">
+              <button type="submit" class="btn btn-sm btn-ghost" <%= idx === progress.items.length - 1 ? 'disabled' : '' %> aria-label="Ниже">↓</button>
+            </form>
+            <form method="post" action="/teacher/students/<%= student.id %>/plan/items/<%= item.id %>/remove" class="inline-form" onsubmit="return confirm('Удалить тему из плана?');">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <button type="submit" class="btn btn-sm btn-ghost">Удалить</button>
+            </form>
+          </div>
+          <form method="post" action="/teacher/students/<%= student.id %>/plan/items/<%= item.id %>/note" class="plan-note-form">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <label class="sr-only" for="note-<%= item.id %>">Заметка</label>
+            <input type="text" id="note-<%= item.id %>" name="note" value="<%= item.note %>" maxlength="500" placeholder="Краткая заметка (необязательно)" class="input-text">
+            <button type="submit" class="btn btn-sm btn-secondary">Сохранить заметку</button>
+          </form>
+        </li>
+      <% }); %>
+    </ol>
+  <% } %>
+
+  <% if (availableTopics.length === 0 && progress.items.length > 0) { %>
+    <p class="muted">Все существующие темы уже добавлены в план.</p>
+  <% } else if (availableTopics.length > 0) { %>
+    <form method="post" action="/teacher/students/<%= student.id %>/plan/items" class="plan-add-form">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <label for="topic_id">Добавить тему</label>
+      <select name="topic_id" id="topic_id" required class="input-select">
+        <option value="">— выберите —</option>
+        <% availableTopics.forEach(function(t) { %>
+          <option value="<%= t.id %>"><%= t.title %> (<%= examLabel(t.exam_type) %>)</option>
+        <% }); %>
+      </select>
+      <button type="submit" class="btn btn-primary">Добавить в план</button>
+    </form>
+  <% } else if (progress.items.length === 0) { %>
+    <p class="empty">Сначала создайте темы в разделе «Темы», затем добавьте их в план.</p>
+  <% } %>
+</section>
+
+<script src="/js/plan-toggle.js" defer></script>
+<%- include('../partials/foot') %>

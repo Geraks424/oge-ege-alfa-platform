@@ -1,0 +1,20 @@
+<%- include('../partials/head') %>
+<h1>Домашние работы</h1>
+<p><a href="/teacher/homeworks/new" class="btn btn-primary">+ Новая работа</a></p>
+<table class="data-table">
+  <thead><tr><th>Название</th><th>Тема</th><th>Заданий</th><th></th></tr></thead>
+  <tbody>
+    <% homeworks.forEach(function(h) { %>
+      <tr>
+        <td><%= h.title %></td>
+        <td><%= h.topic_title %></td>
+        <td><%= h.task_count %></td>
+        <td class="actions">
+          <a href="/teacher/homeworks/<%= h.id %>/tasks">Задания</a>
+          <a href="/teacher/homeworks/<%= h.id %>/assign">Назначить</a>
+        </td>
+      </tr>
+    <% }); %>
+  </tbody>
+</table>
+<%- include('../partials/foot') %>

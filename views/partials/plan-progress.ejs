@@ -1,0 +1,24 @@
+<% var pp = typeof planProgress !== 'undefined' ? planProgress : null; %>
+<% if (pp) { %>
+  <div class="plan-progress-wrap<%= compact ? ' plan-progress-compact' : '' %>" data-plan-progress>
+    <div class="plan-progress-header">
+      <span class="plan-progress-label"><%= compact ? 'План обучения' : 'Выполнение плана' %></span>
+      <span class="plan-progress-percent" data-plan-percent aria-live="polite"><%= pp.percent %>%</span>
+    </div>
+    <progress
+      class="plan-progress-bar"
+      data-plan-bar
+      value="<%= pp.percent %>"
+      max="100"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="<%= pp.percent %>"
+      aria-label="Выполнение плана: <%= pp.percent %> процентов"
+    ><%= pp.percent %>%</progress>
+    <% if (!compact && pp.totalCount === 0) { %>
+      <p class="empty plan-progress-empty">В плане пока нет тем.</p>
+    <% } else if (compact && pp.totalCount > 0) { %>
+      <p class="plan-progress-meta muted"><%= pp.completedCount %> из <%= pp.totalCount %> тем</p>
+    <% } %>
+  </div>
+<% } %>

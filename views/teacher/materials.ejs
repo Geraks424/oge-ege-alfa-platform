@@ -1,0 +1,26 @@
+<%- include('../partials/head') %>
+<h1>Материалы</h1>
+<p><a href="/teacher/materials/new" class="btn btn-primary">+ Новый материал</a></p>
+<% if (materials.length === 0) { %>
+  <p class="empty card">Материалов пока нет.</p>
+<% } else { %>
+  <table class="data-table">
+    <thead>
+      <tr><th>Название</th><th>Тема</th><th>Назначено</th><th></th></tr>
+    </thead>
+    <tbody>
+      <% materials.forEach(function(m) { %>
+        <tr>
+          <td><%= m.title %></td>
+          <td><%= m.topic_title %></td>
+          <td><%= m.assigned_count %></td>
+          <td class="actions">
+            <a href="/teacher/materials/<%= m.id %>/preview">Просмотр</a>
+            <a href="/teacher/materials/<%= m.id %>/assign">Назначить</a>
+          </td>
+        </tr>
+      <% }); %>
+    </tbody>
+  </table>
+<% } %>
+<%- include('../partials/foot') %>

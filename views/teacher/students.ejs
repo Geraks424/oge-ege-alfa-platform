@@ -1,0 +1,17 @@
+<%- include('../partials/head') %>
+<h1>Ученики</h1>
+<p><a href="/teacher/students/new" class="btn btn-primary">+ Создать ученика</a></p>
+<table class="data-table">
+  <thead><tr><th>Имя</th><th>Логин</th><th>Создан</th><th></th></tr></thead>
+  <tbody>
+    <% students.forEach(function(s) { %>
+      <tr>
+        <td><%= s.display_name %></td>
+        <td><%= s.login %></td>
+        <td><%= s.created_at %></td>
+        <td><a href="/teacher/students/<%= s.id %>/plan" class="btn btn-sm btn-ghost">План</a></td>
+      </tr>
+    <% }); %>
+  </tbody>
+</table>
+<%- include('../partials/foot') %>

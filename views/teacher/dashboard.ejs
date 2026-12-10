@@ -1,0 +1,53 @@
+<%- include('../partials/head') %>
+<h1>Кабинет учителя</h1>
+<p class="lead">Управление темами, материалами и домашними работами</p>
+
+<div class="action-bar">
+  <a href="/teacher/students/new" class="btn btn-primary">+ Ученик</a>
+  <a href="/teacher/topics" class="btn btn-secondary">Темы</a>
+  <a href="/teacher/materials/new" class="btn btn-secondary">+ Материал</a>
+  <a href="/teacher/homeworks/new" class="btn btn-secondary">+ Домашняя работа</a>
+</div>
+
+<div class="grid-3">
+  <section class="card">
+    <h2>Ученики <span class="count">(<%= students.length %>)</span></h2>
+    <% if (students.length === 0) { %>
+      <p class="empty">Нет учеников.</p>
+    <% } else { %>
+      <ul class="compact-list">
+        <% students.forEach(function(s) { %>
+          <li><%= s.display_name %> <span class="muted">@<%= s.login %></span></li>
+        <% }); %>
+      </ul>
+    <% } %>
+    <a href="/teacher/students" class="link-more">Все ученики →</a>
+  </section>
+
+  <section class="card">
+    <h2>Темы <span class="count">(<%= topics.length %>)</span></h2>
+    <ul class="compact-list">
+      <% topics.forEach(function(t) { %>
+        <li><%= t.title %> <span class="tag"><%= examLabel(t.exam_type) %></span></li>
+      <% }); %>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Домашние работы</h2>
+    <% if (homeworks.length === 0) { %>
+      <p class="empty">Пока нет работ.</p>
+    <% } else { %>
+      <ul class="compact-list">
+        <% homeworks.forEach(function(h) { %>
+          <li>
+            <%= h.title %>
+            <span class="muted">назначено: <%= h.assigned_count %>, сдано: <%= h.submission_count %></span>
+          </li>
+        <% }); %>
+      </ul>
+    <% } %>
+    <a href="/teacher/submissions" class="link-more">Сданные работы →</a>
+  </section>
+</div>
+<%- include('../partials/foot') %>

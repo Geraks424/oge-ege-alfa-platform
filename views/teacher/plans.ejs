@@ -1,0 +1,33 @@
+<%- include('../partials/head') %>
+<h1>Планы обучения</h1>
+<p class="lead">Выберите ученика, чтобы составить или изменить индивидуальный план тем</p>
+
+<% if (students.length === 0) { %>
+  <p class="empty">Нет учеников. <a href="/teacher/students/new">Создайте ученика</a>.</p>
+<% } else { %>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Ученик</th>
+        <th>Прогресс</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% students.forEach(function(s) { %>
+        <tr>
+          <td><%= s.display_name %> <span class="muted">@<%= s.login %></span></td>
+          <td>
+            <% if (s.planProgress.totalCount === 0) { %>
+              <span class="muted">План пуст</span>
+            <% } else { %>
+              <%= s.planProgress.percent %>% (<%= s.planProgress.completedCount %> / <%= s.planProgress.totalCount %>)
+            <% } %>
+          </td>
+          <td><a href="/teacher/students/<%= s.id %>/plan" class="btn btn-sm btn-primary">Открыть план</a></td>
+        </tr>
+      <% }); %>
+    </tbody>
+  </table>
+<% } %>
+<%- include('../partials/foot') %>

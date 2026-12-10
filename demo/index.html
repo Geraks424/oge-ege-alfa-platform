@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
+  <title>ОГЭ · Аудит проверки сочинений</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="audit.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="mast">
+      <div class="product"><span class="mark" aria-hidden="true">✓</span> Аудит оценок ОГЭ</div>
+      <span class="pill">Учебное офлайн-демо</span>
+    </header>
+    <section class="intro" aria-labelledby="title">
+      <p class="eyebrow">01 / РЕЛИЗНЫЙ АУДИТ</p>
+      <h1 id="title">Средняя ошибка может скрыть регрессии</h1>
+      <p>Проверь, как две версии ИИ оценили один тип сочинения по сравнению с учителем. Демо показывает пропуски и грубые расхождения по каждому критерию.</p>
+    </section>
+    <noscript><p role="status">Для демонстрации нужно включить JavaScript. Интернет не нужен.</p></noscript>
+    <section class="panel" aria-labelledby="overview-title">
+      <div class="section-head">
+        <div><p class="eyebrow" id="report-source">Синтетический пример</p><h2 id="overview-title">Сводка A → B</h2></div>
+        <p id="scope" class="muted"></p>
+      </div>
+      <div class="metrics">
+        <article class="metric"><h3>Покрытие</h3><p class="value" id="coverage"></p><p class="muted">Полученные оценки / ожидаемые</p></article>
+        <article class="metric"><h3>Средняя ошибка (MAE)</h3><p class="value" id="mae"></p><p class="muted" id="mae-note"></p></article>
+        <article class="metric"><h3>Точные совпадения</h3><p class="value" id="exact"></p><p class="muted">Только строки с оценками и A, и B</p></article>
+        <article class="metric alert"><h3>Грубые ошибки</h3><p class="value" id="severe"></p><p class="muted" id="flag-note"></p></article>
+      </div>
+    </section>
+    <section class="panel" aria-labelledby="criteria-title">
+      <div class="section-head"><div><p class="eyebrow">02 / РАЗРЕЗ</p><h2 id="criteria-title">По критериям</h2></div></div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Сравнение по критериям">
+        <table>
+          <caption class="sr-only">Показатели версий A и B по учебным критериям</caption>
+          <thead><tr><th scope="col">Критерий</th><th scope="col">Покрытие<br>A → B</th><th scope="col">Грубые<br>A → B</th><th scope="col">Новые грубые</th><th scope="col">MAE<br>A → B</th></tr></thead>
+          <tbody id="criterion-body"></tbody>
+        </table>
+      </div>
+      <p class="muted rule">Грубая ошибка в демо: расхождение с учителем на 2 балла. Новая грубая: версия A дала оценку, и её ошибка не была грубой. Это учебная рубрика, не критерии ФИПИ и не автоматическое решение о выпуске.</p>
+    </section>
+    <section class="panel" aria-labelledby="details-title">
+      <div class="section-head"><div><p class="eyebrow">03 / СТРОКИ ДЛЯ ПРОВЕРКИ</p><h2 id="details-title">Какие оценки перепроверить</h2></div></div>
+      <div class="tabs" role="group" aria-label="Фильтр строк">
+        <button type="button" class="button" id="only-problems" aria-pressed="true">Грубые и пропуски B</button>
+        <button type="button" class="button" id="all-rows" aria-pressed="false">Все строки</button>
+      </div>
+      <p id="empty" class="muted" hidden>В этой группе нет строк.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Оценки по работам">
+        <table>
+          <caption id="details-caption" aria-live="polite"></caption>
+          <thead><tr><th scope="col">Работа</th><th scope="col">Критерий</th><th scope="col">Учитель</th><th scope="col">Версия A</th><th scope="col">Версия B</th><th scope="col">Что проверить</th></tr></thead>
+          <tbody id="details-body"></tbody>
+        </table>
+      </div>
+      <p class="muted rule">Пропущенная оценка не равна нулю: она учитывается в покрытии, но не попадает в парное сравнение MAE и точных совпадений.</p>
+    </section>
+    <details class="panel" id="csv-inputs">
+      <summary>Проверить другой синтетический пример из CSV</summary>
+      <p class="muted rule">Положи в файлы только учебные баллы: case_id,criterion,score. Критерии: evidence или coherence; баллы: 0, 1, 2. Пропущенную оценку не записывай отдельной строкой. Не добавляй тексты работ, имена или другие реальные данные.</p>
+      <p class="examples"><a href="teacher.csv" download>Эталон учителя</a> · <a href="version-a.csv" download>Версия A</a> · <a href="version-b.csv" download>Версия B</a></p>
+      <form id="scores-form">
+        <div class="inputs">
+          <label>Эталон учителя<input id="teacher-file" type="file" accept=".csv,text/csv" required></label>
+          <label>Версия A<input id="a-file" type="file" accept=".csv,text/csv" required></label>
+          <label>Версия B<input id="b-file" type="file" accept=".csv,text/csv" required></label>
+        </div>
+        <div class="tabs"><button class="button submit" type="submit">Сравнить CSV</button><button class="button" type="button" id="restore-example">Восстановить пример</button></div>
+        <p id="input-status" class="muted" role="status"></p>
+      </form>
+    </details>
+    <footer>Без сети и регистрации. Расчёты выполняются на устройстве. После закрытия отчёт не сохраняется.</footer>
+  </main>
+</body>
+</html>

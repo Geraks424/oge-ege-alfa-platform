@@ -1,0 +1,20 @@
+<%- include('../partials/head') %>
+<h1>Новый материал</h1>
+<section class="card card-wide">
+  <% if (error) { %><div class="alert alert-error"><%= error %></div><% } %>
+  <form method="post" action="/teacher/materials/new" class="form-stack">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <label for="topic_id">Тема</label>
+    <select id="topic_id" name="topic_id" required>
+      <% topics.forEach(function(t) { %>
+        <option value="<%= t.id %>"><%= t.title %></option>
+      <% }); %>
+    </select>
+    <label for="title">Заголовок</label>
+    <input id="title" name="title" maxlength="200" required>
+    <label for="body">Текст (поддерживается простой Markdown: ## заголовок, **жирный**, списки)</label>
+    <textarea id="body" name="body" rows="14" maxlength="50000" required></textarea>
+    <button type="submit" class="btn btn-primary">Сохранить и назначить</button>
+  </form>
+</section>
+<%- include('../partials/foot') %>

@@ -1,0 +1,39 @@
+<%- include('../partials/head') %>
+<h1>Темы</h1>
+<div class="grid-2">
+  <section class="card">
+    <h2>Новая тема</h2>
+    <% if (error) { %><div class="alert alert-error"><%= error %></div><% } %>
+    <form method="post" action="/teacher/topics" class="form-stack">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <label for="title">Название</label>
+      <input id="title" name="title" maxlength="200" required>
+      <label for="description">Описание</label>
+      <textarea id="description" name="description" rows="3" maxlength="2000"></textarea>
+      <label for="exam_type">Экзамен</label>
+      <select id="exam_type" name="exam_type">
+        <option value="both">ОГЭ и ЕГЭ</option>
+        <option value="oge">ОГЭ</option>
+        <option value="ege">ЕГЭ</option>
+      </select>
+      <button type="submit" class="btn btn-primary">Создать</button>
+    </form>
+  </section>
+  <section class="card">
+    <h2>Список тем</h2>
+    <% if (topics.length === 0) { %>
+      <p class="empty">Тем пока нет.</p>
+    <% } else { %>
+      <ul class="item-list">
+        <% topics.forEach(function(t) { %>
+          <li>
+            <strong><%= t.title %></strong>
+            <span class="tag"><%= examLabel(t.exam_type) %></span>
+            <% if (t.description) { %><p class="muted small"><%= t.description %></p><% } %>
+          </li>
+        <% }); %>
+      </ul>
+    <% } %>
+  </section>
+</div>
+<%- include('../partials/foot') %>

@@ -1,0 +1,20 @@
+<%- include('../partials/head') %>
+<h1>Новая домашняя работа</h1>
+<section class="card card-narrow">
+  <% if (error) { %><div class="alert alert-error"><%= error %></div><% } %>
+  <form method="post" action="/teacher/homeworks/new" class="form-stack">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <label for="topic_id">Тема</label>
+    <select id="topic_id" name="topic_id" required>
+      <% topics.forEach(function(t) { %>
+        <option value="<%= t.id %>"><%= t.title %></option>
+      <% }); %>
+    </select>
+    <label for="title">Название</label>
+    <input id="title" name="title" maxlength="200" required>
+    <label for="description">Описание для учеников</label>
+    <textarea id="description" name="description" rows="3" maxlength="2000"></textarea>
+    <button type="submit" class="btn btn-primary">Далее — добавить задания</button>
+  </form>
+</section>
+<%- include('../partials/foot') %>

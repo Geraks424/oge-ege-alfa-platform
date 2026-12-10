@@ -1,0 +1,74 @@
+<%- include('../partials/head') %>
+<h1>Задания: <%= homework.title %></h1>
+<p class="muted">Тема: <%= homework.topic_title %></p>
+
+<div class="grid-2">
+  <section class="card">
+    <h2>Добавить задание</h2>
+    <% if (error) { %><div class="alert alert-error"><%= error %></div><% } %>
+    <form method="post" action="/teacher/homeworks/<%= homework.id %>/tasks" class="form-stack" id="task-form">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <label for="type">Тип</label>
+      <select id="type" name="type">
+        <option value="short">Короткий ответ / число</option>
+        <option value="choice">Выбор одного варианта</option>
+      </select>
+      <label for="prompt">Условие</label>
+      <textarea id="prompt" name="prompt" rows="4" maxlength="2000" required></textarea>
+      <div id="short-fields">
+        <label for="correct_answer">Правильный ответ</label>
+        <input id="correct_answer" name="correct_answer" maxlength="500">
+      </div>
+      <div id="choice-fields" hidden>
+        <label>Варианты</label>
+        <input name="opt_a" placeholder="Вариант A" maxlength="300">
+        <input name="opt_b" placeholder="Вариант B" maxlength="300">
+        <input name="opt_c" placeholder="Вариант C" maxlength="300">
+        <label for="correct_option">Правильный вариант</label>
+        <select name="correct_option" id="correct_option">
+          <option value="a">A</option>
+          <option value="b">B</option>
+          <option value="c">C</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary">Добавить</button>
+    </form>
+    <script>
+      (function () {
+        var type = document.getElementById('type');
+        var shortF = document.getElementById('short-fields');
+        var choiceF = document.getElementById('choice-fields');
+        function sync() {
+          var ch = type.value === 'choice';
+          shortF.hidden = ch;
+          choiceF.hidden = !ch;
+        }
+        type.addEventListener('change', sync);
+        sync();
+      })();
+    </script>
+  </section>
+  <section class="card">
+    <h2>Текущие задания (<%= tasks.length %>)</h2>
+    <% if (tasks.length === 0) { %>
+      <p class="empty">Добавьте хотя бы одно задание.</p>
+    <% } else { %>
+      <ol class="task-preview-list">
+        <% tasks.forEach(function(t) { %>
+          <li>
+            <span class="tag"><%= t.type %></span>
+            <%= t.prompt %>
+            <form method="post" action="/teacher/tasks/<%= t.id %>/hint" class="form-stack">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <label for="hint_<%= t.id %>">Подсказка для тренировки после сдачи</label>
+              <textarea id="hint_<%= t.id %>" name="hint" maxlength="1000" rows="2"><%= t.hint || '' %></textarea>
+              <button type="submit" class="btn btn-secondary">Сохранить подсказку</button>
+            </form>
+          </li>
+        <% }); %>
+      </ol>
+    <% } %>
+    <a href="/teacher/homeworks/<%= homework.id %>/assign" class="btn btn-secondary">Назначить ученикам →</a>
+  </section>
+</div>
+<%- include('../partials/foot') %>

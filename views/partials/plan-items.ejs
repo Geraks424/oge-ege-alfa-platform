@@ -1,0 +1,36 @@
+<% var items = planProgress && planProgress.items ? planProgress.items : []; %>
+<% if (items.length === 0) { %>
+  <p class="empty">Темы в плане не добавлены.</p>
+<% } else { %>
+  <ol class="plan-item-list" data-plan-items>
+    <% items.forEach(function(item, idx) { %>
+      <li
+        class="plan-item<%= item.completed ? ' plan-item-done' : '' %>"
+        data-plan-item-id="<%= item.id %>"
+      >
+        <div class="plan-item-head">
+          <span class="plan-item-num"><%= idx + 1 %>.</span>
+          <span class="plan-item-title"><%= item.topicTitle %></span>
+          <% if (typeof showTeacherControls !== 'undefined' && showTeacherControls) { %>
+            <button
+              type="button"
+              class="btn btn-sm <%= item.teacherPassed ? 'btn-secondary' : 'btn-primary' %> plan-toggle-passed"
+              data-item-id="<%= item.id %>"
+              data-student-id="<%= student.id %>"
+              aria-pressed="<%= item.teacherPassed ? 'true' : 'false' %>"
+            ><%= item.teacherPassed ? 'Снять «пройдено»' : 'Отметить пройденным' %></button>
+          <% } else if (item.completed) { %>
+            <span class="badge badge-done">Пройдено</span>
+          <% } %>
+        </div>
+        <p class="plan-item-reasons muted" data-plan-reasons="<%= item.id %>">
+          <% if (item.reasons.length) { %>
+            <%= item.reasons.join(' · ') %>
+          <% } else if (!item.completed) { %>
+            В процессе
+          <% } %>
+        </p>
+      </li>
+    <% }); %>
+  </ol>
+<% } %>

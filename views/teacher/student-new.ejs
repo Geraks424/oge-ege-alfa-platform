@@ -1,0 +1,14 @@
+<%- include('../partials/head') %>
+<h1>Новый ученик</h1>
+<section class="card card-narrow">
+  <% if (error) { %><div class="alert alert-error"><%= error %></div><% } %>
+  <form method="post" action="/teacher/students/new" class="form-stack">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <label for="display_name">Имя и фамилия</label>
+    <input id="display_name" name="display_name" maxlength="120" required>
+    <label for="login">Логин</label>
+    <input id="login" name="login" maxlength="64" required autocomplete="off">
+    <button type="submit" class="btn btn-primary">Создать с временным паролем</button>
+  </form>
+</section>
+<%- include('../partials/foot') %>

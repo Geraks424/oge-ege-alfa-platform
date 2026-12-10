@@ -1,0 +1,19 @@
+<%- include('../partials/head') %>
+<h1>Назначить материал</h1>
+<p class="lead"><%= material.title %> — <%= material.topic_title %></p>
+<section class="card card-narrow">
+  <form method="post" action="/teacher/materials/<%= material.id %>/assign" class="form-stack">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <fieldset>
+      <legend>Ученики</legend>
+      <% students.forEach(function(s) { %>
+        <label class="check-row">
+          <input type="checkbox" name="student_ids" value="<%= s.id %>" <%= assigned.has(s.id) ? 'checked' : '' %>>
+          <span><%= s.display_name %></span>
+        </label>
+      <% }); %>
+    </fieldset>
+    <button type="submit" class="btn btn-primary">Сохранить назначение</button>
+  </form>
+</section>
+<%- include('../partials/foot') %>

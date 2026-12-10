@@ -1,0 +1,13 @@
+case_id,criterion,score
+E01,evidence,2
+E01,coherence,2
+E02,evidence,0
+E02,coherence,1
+E03,evidence,2
+E03,coherence,2
+E04,evidence,1
+E04,coherence,1
+E05,evidence,2
+E05,coherence,0
+E06,evidence,0
+E06,coherence,1

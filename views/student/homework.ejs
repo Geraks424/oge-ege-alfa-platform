@@ -1,0 +1,35 @@
+<%- include('../partials/head') %>
+<nav class="breadcrumb"><a href="/student">Кабинет</a> → Домашняя работа</nav>
+<section class="card">
+  <p class="topic-tag">Тема: <%= homework.topic_title %></p>
+  <h1><%= homework.title %></h1>
+  <% if (homework.description) { %>
+    <p class="lead"><%= homework.description %></p>
+  <% } %>
+  <p class="notice">Можно сдать работу <strong>один раз</strong>. Ответы проверяются автоматически.</p>
+
+  <form method="post" action="/student/homework/<%= homework.id %>/submit" class="form-stack tasks-form">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <% tasks.forEach(function(task, idx) { %>
+      <fieldset class="task-fieldset">
+        <legend>Задание <%= idx + 1 %></legend>
+        <p class="task-prompt"><%= task.prompt %></p>
+        <% if (task.type === 'short') { %>
+          <label for="task_<%= task.id %>">Ваш ответ</label>
+          <input id="task_<%= task.id %>" name="task_<%= task.id %>" type="text" maxlength="500" required>
+        <% } else { %>
+          <div class="choice-group" role="radiogroup" aria-label="Варианты ответа">
+            <% task.options.forEach(function(opt) { %>
+              <label class="choice-label">
+                <input type="radio" name="task_<%= task.id %>" value="<%= opt.id %>" required>
+                <span><%= opt.text %></span>
+              </label>
+            <% }); %>
+          </div>
+        <% } %>
+      </fieldset>
+    <% }); %>
+    <button type="submit" class="btn btn-primary btn-lg">Сдать работу</button>
+  </form>
+</section>
+<%- include('../partials/foot') %>
